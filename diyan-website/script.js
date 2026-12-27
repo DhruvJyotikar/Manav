@@ -1,0 +1,11 @@
+const $=s=>document.querySelector(s), box=$('dialog');
+$('#menu').onclick=()=>$('nav').classList.toggle('open');
+document.querySelectorAll('.gal img').forEach(i=>i.onclick=()=>{box.querySelector('img').src=i.src;box.showModal()});
+box.onclick=()=>box.close();
+document.querySelectorAll('[data-msg]').forEach(b=>b.onclick=()=>alert(b.dataset.msg));
+const inq=$('#inquiry');
+if(inq) inq.onsubmit=e=>{e.preventDefault();
+ const body=[...new FormData(inq)].map(([k,v])=>k+': '+v).join('\n');
+ location.href='mailto:info@diyanpapers.com?subject=Website inquiry&body='+encodeURIComponent(body);};
+const dl=$('#dealer');
+if(dl) dl.onsubmit=e=>{e.preventDefault();alert('Demo form: nothing was uploaded. Connect a server or form service to receive files.')};
